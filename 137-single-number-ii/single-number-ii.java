@@ -1,14 +1,16 @@
 class Solution {
     public int singleNumber(int[] nums) {
-        Map<Integer, Integer> m = new HashMap<>();
-        for (int n : nums) {
-            m.put(n, m.getOrDefault(n, 0) + 1);
-        }
-        for (Map.Entry<Integer, Integer> e : m.entrySet()) {
-            if (e.getValue() == 1) {
-                return e.getKey();
+        int ans = 0;
+        for(int i = 0; i <= 31; i++){
+            int temp = (1<<i);
+            int one = 0;
+            int zero = 0;
+            for(int x : nums){
+                if((x & temp )== 0) zero++;
+                else one++;
             }
+            if(one%3==1) ans = (ans|(temp));
         }
-        return -1;
+        return ans;
     }
 }
