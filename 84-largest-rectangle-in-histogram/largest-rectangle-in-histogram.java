@@ -27,10 +27,6 @@ class Solution {
         for(int i = 0; i < n; i++){
             int area =(next[i]-prev[i]-1)*arr[i];
             ans = Math.max(ans,area);
-            // int j = i,k =i;
-            // while(j >= 0 && arr[j] >= arr[i]) j--;
-            // while(k < n && arr[k] >= arr[i]) k++;
-            // ans = Math.max(ans,(arr[i]*(k-j-1)));
         }
         return ans;
     }
