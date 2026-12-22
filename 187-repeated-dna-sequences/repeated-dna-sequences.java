@@ -1,11 +1,29 @@
 class Solution {
+    public int check(char ch) {
+        if (ch == 'A') return 0;
+        else if (ch == 'C') return 1;
+        else if (ch == 'G') return 2;
+        else return 3;
+    }
+
     public List<String> findRepeatedDnaSequences(String s) {
-        Set<String> ans = new HashSet<>();
-        Set<String> set = new HashSet<>();
+        List<String> ans = new ArrayList<>();
         int n = s.length();
-        for(int i = 0; i+10 <= n; i++){
-            if(!set.add(s.substring(i, i+10))) ans.add(s.substring(i, i+10));
+        if (n <= 10) return ans;
+        int mask = (1 << 20) - 1;
+        int x = 0;
+        Set<Integer> seen = new HashSet<>();
+        Set<Integer> set = new HashSet<>();
+        for (int i = 0; i < 10; i++) {
+            x = (x << 2) | check(s.charAt(i));
         }
-        return new ArrayList<>(ans);
+        seen.add(x);
+        for (int i = 10; i < n; i++) {
+            x = ((x << 2) & mask) | check(s.charAt(i));
+            if (!seen.add(x) && set.add(x)) {
+                ans.add(s.substring(i - 9, i + 1));
+            }
+        }
+        return ans;
     }
 }
