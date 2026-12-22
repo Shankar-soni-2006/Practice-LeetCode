@@ -1,19 +1,19 @@
 class Solution {
-    public void getSubset(int idx, List<Integer> temp, List<List<Integer>> ans, int[] nums ){
-        ans.add(new ArrayList<>(temp));
-        for(int i = idx; i < nums.length; i++){
-            if(i > idx && nums[i] == nums[i-1]) continue;
-            temp.add(nums[i]);
-            getSubset(i+1,temp, ans, nums);
-            temp.remove(temp.size()-1);
-        
+    public void getSubset(int[] nums, List<List<Integer>> ans){
+        int n = nums.length;
+        for(int i = 0 ;i<(1 << n); i++){
+            List<Integer> temp = new ArrayList<>();
+            for(int j =0; j < n; j++){
+                if((i&(1<<j))!=0) temp.add(nums[j]);
+            }
+            if(!ans.contains(temp)) ans.add(temp);
         }
     }
     public List<List<Integer>> subsetsWithDup(int[] nums) {
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> temp = new ArrayList<>();
         Arrays.sort(nums);
-        getSubset(0,temp,ans,nums);
+        getSubset(nums, ans);
         return ans;
     }
-}
+}        
