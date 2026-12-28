@@ -1,14 +1,11 @@
 class Solution {
     public int concatenatedBinary(int n) {
-        StringBuilder sb = new StringBuilder();
-        for(int i = 1; i <= n; i++){
-            sb.append(Integer.toBinaryString(i));
-        }
+        long mod = 1000000007L;
         long res = 0;
-        int mod = 1000000007;
-        for (int i = 0; i < sb.length(); i++) {
-            int bit = sb.charAt(i) - '0';
-            res = (res * 2 + bit) % mod;
+        int bits = 0;
+        for (int i = 1; i <= n; i++) {
+            if ((i & (i - 1)) == 0) bits++;
+            res = ((res << bits) | i) % mod;
         }
         return (int) res;
     }
