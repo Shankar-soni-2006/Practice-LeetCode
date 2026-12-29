@@ -1,6 +1,5 @@
 class Solution {
     public int largestCombination(int[] arr) {
-        int n = arr.length;
         int ans = 0;
         for(int i = 0; i < 32; i++){
             int curr = 0;
